@@ -1,70 +1,121 @@
-# Getting Started with Create React App
+# Food Match – React Memory Game
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Food Match is a light‑themed, minimalist memory game built with React. Flip cards to reveal tasty foods and try to find all matching pairs in as few moves and as little time as possible.
 
-## Available Scripts
+***
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Food‑themed matching gameplay**  
+  - Cards feature foods like pizza, burger, sushi, dosa, tacos, and ice cream.  
+  - Each food appears twice; your goal is to find and match all pairs.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Clean, minimalist UI**  
+  - Soft light background, rounded cards, subtle shadows, and smooth hover states.  
+  - Responsive grid that adapts to different screen sizes for a comfortable experience.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Game mechanics & feedback**  
+  - Cards are duplicated and shuffled on every new game.  
+  - Flip two cards to check for a match; matched pairs stay visible, non‑matches flip back after a short delay.  
+  - Live counters for moves, elapsed time, and number of matches.  
+  - “New game” button to reshuffle and reset at any time.  
+  - Win banner with moves and time when all pairs are matched.
 
-### `npm test`
+***
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Tech Stack
 
-### `npm run build`
+- **Frontend:** React (Create React App), JavaScript, JSX.  
+- **Styling:** Custom CSS (`styles.css`) for layout, typography, and card styling.  
+- **Assets:** Food icons served as local images from the `public/foods` directory.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+***
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Project Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```text
+food-match/
+  public/
+    foods/
+      burger.png
+      pizza.png
+      sushi.png
+      dosa.png
+      tacos.png
+      icecream.png
+  src/
+    components/
+      FoodCard.js      # Reusable card component
+    data/
+      foods.js         # Food data and image paths
+    App.js             # Game logic, layout, state management
+    styles.css         # Main styles for board, cards, buttons
+    index.js           # React entry point
+  README.md
+  package.json
+```
 
-### `npm run eject`
+***
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Getting Started
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Prerequisites
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- Node.js and npm installed (any recent LTS version is fine).
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Installation
 
-## Learn More
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd food-match
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# Install dependencies
+npm install
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Run in development
 
-### Code Splitting
+```bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- Opens the app at `http://localhost:3000`.  
+- Saves to files in `src/` will hot‑reload the browser.
 
-### Analyzing the Bundle Size
+### Build for production
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+npm run build
+```
 
-### Making a Progressive Web App
+- Creates an optimized production build in the `build` folder, ready to be deployed.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## Game Logic Overview
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- Base card data lives in `FOOD_CARDS` (`src/data/foods.js`).  
+- On game start:
+  - The list is duplicated, each card gets a unique `uid`, then the list is shuffled.  
+  - Cards are stored in React state with `flipped` and `matched` flags.
+- When the player flips cards:
+  - First click sets `firstChoice`, second click sets `secondChoice` and increments `moves`.  
+  - If `id` matches, both cards are marked `matched`. If not, they flip back after a timeout.  
+- A timer tracks elapsed seconds from game start; when all cards are matched, `gameOver` becomes true and the result banner appears.
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Customization Ideas
 
-### `npm run build` fails to minify
+- Add more foods and categories by editing `src/data/foods.js`.  
+- Add difficulty levels (different board sizes or time limits).  
+- Store best scores in `localStorage` or a backend API for a simple leaderboard.  
+- Deploy using a CI/CD pipeline (GitHub → Jenkins → AWS CodePipeline → S3) for a complete DevOps story.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+***
+
+## License
+
+Specify your chosen license here (for example, MIT), and include attribution for any third‑party icons used (e.g., Flaticon, Icons8, etc.), according to their license terms.
+
